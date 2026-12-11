@@ -1,3 +1,5 @@
+Requires PHP 8.2 or newer.
+
 ## Testing
 
 ```
@@ -5,6 +7,8 @@ composer test
 ```
 
 ## Usage
+
+Invalid input throws `\InvalidArgumentException`.
 
 ### Decode
 
@@ -29,7 +33,7 @@ $data = FlexiblePolyline::decode('BlBoz5xJ67i1BU1B7PUzIhaUxL7YU');
 
 ### Encode
 
-FlexiblePolyline::encode(array $coordinates [, int $precision = null, int $thirdDim = null, int $thirdDimPrecision = 0]): string
+FlexiblePolyline::encode(array $coordinates, ?int $precision = null, ?int $thirdDim = null, int $thirdDimPrecision = 0): string
 
 ```
 $encoded = FlexiblePolyline::encode([
@@ -48,7 +52,7 @@ BlBoz5xJ67i1BU1B7PUzIhaUxL7YU
 FlexiblePolyline::getThirdDimension(string $encoded): int
 
 ```
-$thirdDimension = FlexiblePolyline::getThirdDimension('BVoz5xJ67i1BU')
+$thirdDimension = FlexiblePolyline::getThirdDimension('BVoz5xJ67i1BU');
 /** $thirdDimension:
 1
 */

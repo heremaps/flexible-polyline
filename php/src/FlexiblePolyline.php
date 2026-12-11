@@ -1,12 +1,21 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Heremaps\FlexiblePolyline;
 
 use Heremaps\FlexiblePolyline\Traits\DecodableTrait;
 use Heremaps\FlexiblePolyline\Traits\EncodableTrait;
 
+/**
+ * Encoder and decoder of the HERE flexible polyline format.
+ *
+ * @see https://github.com/heremaps/flexible-polyline
+ */
 class FlexiblePolyline
 {
+    use DecodableTrait;
+    use EncodableTrait;
 
     public const FORMAT_VERSION = 1;
     public const DEFAULT_PRECISION = 5;
@@ -26,6 +35,4 @@ class FlexiblePolyline
     public const RESERVED2  = 5;
     public const CUSTOM1    = 6;
     public const CUSTOM2    = 7;
-
-    use DecodableTrait, EncodableTrait;
 }
